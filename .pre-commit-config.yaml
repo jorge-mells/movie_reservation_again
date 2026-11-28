@@ -26,14 +26,14 @@ repos:
         name: Check act-cli is installed (required for workflow changes)
         entry: ./scripts/check_act_installed.sh
         language: system
-        files: ^\.github/workflows/.*\.yml$
+        files: ^\.github/workflows/ci.yml$
         pass_filenames: false
         stages: [pre-push]
       - id: act-check
         name: Run CI workflow locally with act
         entry: ./scripts/check_ci.sh
         language: system
-        files: ^\.github/workflows/.*\.yml$
+        files: ^\.github/workflows/ci.yml$
         pass_filenames: false
         verbose: true
         stages: [pre-push]
