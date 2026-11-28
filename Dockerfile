@@ -45,4 +45,4 @@ COPY --from=builder --chown=app:app /opt/app .
 EXPOSE 8000
 
 ENTRYPOINT ["/opt/app/scripts/entrypoint.sh"]
-CMD ["fastapi", "run"]
+CMD ["opentelemetry-instrument", "fastapi", "run"]

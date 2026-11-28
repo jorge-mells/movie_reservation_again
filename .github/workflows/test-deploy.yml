@@ -1,0 +1,48 @@
+name: Test Deploy
+
+on: workflow_dispatch
+
+concurrency:
+  group: test-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      deployments: write
+      packages: write
+    with:
+      env: test
+      image_name: ${{ github.repository }}-test
+    secrets: inherit
+
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'smoke tests would be added later'
+
+  teardown:
+    needs: [deploy, smoke]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      deployments: write
+      packages: write
+    steps:
+      - name: Delete test deployments
+        uses: strumwolf/delete-deployment-environment@v3
+        with:
+          token: ${{ github.token }}
+          environment: test
+          onlyRemoveDeployments: true
+
+      - name: Delete test images
+        uses: dataaxiom/ghcr-cleanup-action@v1
+        with:
+          token: ${{ github.token }}
+          package: ${{ github.event.repository.name }}-test
+          delete-tags: sha-*
+          dry-run: true # flip to false once the log looks right
