@@ -1,1 +1,3 @@
-Generic single-database configuration.
+## NOTES
+When doing db migrations be very aware of how each step affects current data and be aware of database differences especially when testing
+Also when rolling back in a state where db migrations have been successful while app hasn't been, you also have to think about how this works. finally half baked migrations might stay half baked.

@@ -22,7 +22,7 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
-        if: ${{ !env.ACT }} # local testing support with act
+        # if: ${{ !env.ACT }} # local testing support with act
       - name: Install uv
         uses: astral-sh/setup-uv@v10.3.3
         with:
